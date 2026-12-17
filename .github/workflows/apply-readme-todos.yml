@@ -1,0 +1,110 @@
+name: apply-readme-todos
+on:
+  push:
+    branches:
+      - dev
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Reconcile README TODO list with dev .py files
+        run: |
+          python3 - <<'PYEOF'
+          import os, re, subprocess, sys
+          BASE = '266cbc22215201a93c02e37200fe32be98a9e931'
+          CODE = '7463fefd0f55ae2ba0b919e06527588022893495'
+          changed = set(subprocess.run(
+              ['git', 'diff', '--name-only', BASE, CODE, '--', '*.py'],
+              capture_output=True, text=True).stdout.split())
+          print('changed py files:', sorted(changed))
+          assert changed == {'luffy/deepscaler/utils.py', 'luffy/verl/verl/protocol.py'}, changed
+
+          rows = []
+          for root, dirs, files in os.walk('.'):
+              dirs[:] = sorted(d for d in dirs if d not in ('.git', '__pycache__', '.pytest_cache', '.todo_dump'))
+              for fn in sorted(files):
+                  if fn.endswith('.py'):
+                      p = os.path.join(root, fn)
+                      rel = p[2:] if p.startswith('./') else p
+                      with open(p, encoding='utf-8', errors='replace') as f:
+                          for i, line in enumerate(f, 1):
+                              if 'TODO' in line:
+                                  rows.append((rel, i, line.rstrip()))
+
+          entry_re = re.compile(r'^- \[ \] \*\*(.+?):(\d+)\*\* - (.*)$')
+          readme = open('README.md', encoding='utf-8').read()
+          lines = readme.split('\n')
+          entries = []
+          for i, l in enumerate(lines):
+              m = entry_re.match(l)
+              if m:
+                  entries.append({'idx': i, 'path': m.group(1), 'line': int(m.group(2)), 'desc': m.group(3)})
+          first_idx = entries[0]['idx']; last_idx = entries[-1]['idx']
+          print('baseline entries:', len(entries))
+
+          def desc_from_code(code):
+              s = code.strip()
+              if s.startswith('#'):
+                  s = s[1:].strip()
+              if s.startswith('TODO'):
+                  s = s[4:]
+              return s.lstrip(':').strip()
+
+          def norm(s):
+              return re.sub(r'\s+', ' ', s).strip().lower()
+
+          curated = {(e['path'], norm(e['desc'])): e['desc'] for e in entries}
+          new_raw = []
+          for e in entries:
+              if e['path'] not in changed:
+                  new_raw.append(lines[e['idx']])
+          for rel, i, code in rows:
+              if rel in changed:
+                  d = desc_from_code(code)
+                  desc = curated.get((rel, norm(d)), d)
+                  new_raw.append(f"- [ ] **{rel}:{i}** - {desc}")
+
+          def key(raw):
+              m = entry_re.match(raw)
+              return (m.group(1), int(m.group(2)))
+          new_raw.sort(key=key)
+
+          pp, pl = None, -1
+          for raw in new_raw:
+              p, ln = key(raw)
+              if pp is not None:
+                  if p == pp:
+                      assert ln > pl, ('line order', p, ln)
+                  else:
+                      assert p > pp, ('path order', p, pp)
+              pp, pl = p, ln
+
+          new_lines = lines[:first_idx] + new_raw + lines[last_idx + 1:]
+          new_readme = '\n'.join(new_lines)
+          title = '### \U0001f4dd Complete TODO List'
+          assert new_readme.count(title) == 1
+          assert new_readme.split(title)[0] == readme.split(title)[0]
+          open('README.md', 'w', encoding='utf-8').write(new_readme)
+          print('new entries:', len(new_raw))
+          for raw in new_raw:
+              if key(raw)[0] in changed:
+                  print(raw)
+          assert len(new_raw) == 215, len(new_raw)
+          PYEOF
+      - name: Commit README update
+        run: |
+          git config user.email "actions@github.com"
+          git config user.name "github-actions[bot]"
+          git add README.md
+          if git diff --cached --quiet; then echo "README unchanged"; else git commit -m "docs: update Complete TODO List for dev TODO implementations
+
+- Remove completed OpenAI client/auth/retry/error/parsing TODOs in luffy/deepscaler/utils.py
+- Remove completed fold/unfold batch-dim TODOs in luffy/verl/verl/protocol.py
+- Refresh line numbers for remaining TODOs after main-to-dev changes
+- Keep section title and list format unchanged"; git push origin HEAD:dev; fi
