@@ -1,6 +1,8 @@
 name: dump-todos
 on:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   dump:
     runs-on: ubuntu-latest
@@ -8,32 +10,43 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Extract TODOs and README
+      - name: Build dump files
         run: |
           python3 - <<'PYEOF'
-          import os, subprocess
-          print("===TODO-BEGIN===")
-          for root, dirs, files in os.walk("."):
-              dirs[:] = sorted(d for d in dirs if d not in (".git", "__pycache__", ".pytest_cache"))
+          import os
+          os.makedirs('.todo_dump', exist_ok=True)
+          rows = []
+          for root, dirs, files in os.walk('.'):
+              dirs[:] = sorted(d for d in dirs if d not in ('.git', '__pycache__', '.pytest_cache', '.todo_dump'))
               for fn in sorted(files):
-                  if fn.endswith(".py"):
+                  if fn.endswith('.py'):
                       p = os.path.join(root, fn)
-                      rel = p[2:] if p.startswith("./") else p
-                      try:
-                          with open(p, encoding="utf-8", errors="replace") as f:
-                              for i, line in enumerate(f, 1):
-                                  if "TODO" in line:
-                                      print(f"{rel}:{i}:{line.rstrip()}")
-                      except Exception as e:
-                          print(f"ERR {rel}: {e}")
-          print("===TODO-END===")
-          print("===README-BEGIN===")
-          with open("README.md", encoding="utf-8") as f:
-              print(f.read())
-          print("===README-END===")
-          print("===DIFF-BEGIN===")
-          r = subprocess.run(["git", "diff", "266cbc22215201a93c02e37200fe32be98a9e931", "HEAD"], capture_output=True, text=True)
-          print(r.stdout)
-          print(r.stderr)
-          print("===DIFF-END===")
+                      rel = p[2:] if p.startswith('./') else p
+                      with open(p, encoding='utf-8', errors='replace') as f:
+                          for i, line in enumerate(f, 1):
+                              if 'TODO' in line:
+                                  rows.append(f"{rel}:{i}:{line.rstrip()}")
+          todo_text = "\n".join(rows) + "\n"
+          with open('.todo_dump/todo_all.txt', 'w', encoding='utf-8') as f:
+              f.write(todo_text)
+          readme = open('README.md', encoding='utf-8').read()
+          with open('.todo_dump/readme_full.txt', 'w', encoding='utf-8') as f:
+              f.write(readme)
+          def chunks(text, prefix, size=3000):
+              parts = [text[i:i+size] for i in range(0, len(text), size)]
+              for idx, part in enumerate(parts):
+                  with open(f'.todo_dump/{prefix}_{idx:03d}.txt', 'w', encoding='utf-8') as f:
+                      f.write(part)
+              return len(parts)
+          n1 = chunks(todo_text, 'todo')
+          n2 = chunks(readme, 'readme')
+          with open('.todo_dump/MANIFEST.txt', 'w', encoding='utf-8') as f:
+              f.write(f"todo_rows={len(rows)}\ntodo_chunks={n1}\nreadme_chunks={n2}\nreadme_chars={len(readme)}\n")
+          print('TODO rows:', len(rows), 'todo chunks:', n1, 'readme chunks:', n2, 'readme chars:', len(readme))
           PYEOF
+      - name: Commit dump
+        run: |
+          git config user.email "actions@github.com"
+          git config user.name "github-actions[bot]"
+          git add .todo_dump
+          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "chore: add TODO extraction dump for README update"; git push origin HEAD:dev; fi
