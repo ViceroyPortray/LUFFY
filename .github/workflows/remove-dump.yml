@@ -1,0 +1,19 @@
+name: remove-dump
+on:
+  push:
+    branches: [dev]
+permissions:
+  contents: write
+jobs:
+  remove-dump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          git config user.email "actions@github.com"
+          git config user.name "github-actions[bot]"
+          git rm -rf .todo_dump
+          git commit -m "chore: remove temporary TODO extraction dump"
+          git push origin HEAD:dev
