@@ -1,0 +1,23 @@
+megatron_weight_loaders.py:272:    # "ScaledActivation.weight_loader": ScaledActivation, # TODO(shengguangming): latest commit in vllm fix awq for this function and add load_weights
+luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/megatron_weight_loaders.py:325:    # TODO (pad to be divided by 4)
+luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/megatron_weight_loaders.py:337:    # TODO: remove dependencies from megatron
+luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/model_loader.py:141:            # TODO(sgm): This is a hack, we need to register the load_weight() func for each model in vllm
+luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/model_loader.py:226:            # TODO(sgm): This is a hack, we need to register the load_weight() func for each model in vllm
+luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/model_runner.py:274:        # TODO(sgm): perform sampling on rank 0
+luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/parallel_state.py:236:    # cpu_group = torch.distributed.new_group(ranks, backend="gloo") # TODO: this will hang
+luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/parallel_state.py:245:    # ps._TP_CPU_GROUP = cpu_group # TODO: will hang when used with device mesh
+luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/parallel_state.py:247:    # TODO: init using device mesh
+luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/spmd_gpu_executor.py:62:    # TODO(sgm): verl not support speculative decode now
+luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/spmd_gpu_executor.py:208:# TODO(sgm): not implemented async executor yet
+luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/tokenizer.py:61:            # TODO(sgm): the lora tokenizer is also passed, but may be different
+luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/worker.py:30:# TODO(sgm): check why vllm has similar file in vllm.model_executor.parallel_utils.parallel_state
+luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/worker.py:270:    # TODO(sgm): check whether need this
+luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/arg_utils.py:53:    served_model_name = None  # TODO(sgm): check this
+luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/arg_utils.py:54:    # tokenizer: Optional[str] = None # TODO(sgm): check this
+luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/arg_utils.py:143:        # TODO(shengguangming): delete the unused args
+luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/arg_utils.py:226:        # TODO(woosuk): Support fine-grained seeds (e.g., seed per request).
+luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/arg_utils.py:366:        # TODO: spec config
+luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/config.py:191:# TODO: check whether this is necessary
+luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/hf_weight_loader.py:32:    with set_default_torch_dtype(next(vllm_model.parameters()).dtype):  # TODO
+luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/llm.py:148:        self.llm_engine = LLMEngine.from_engine_args(model, tokenizer, engine_args)  # TODO: check usagecontext
+luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/llm.py:205: 

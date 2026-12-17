@@ -1,0 +1,21 @@
+ile in vllm.model_executor.parallel_utils.parallel_state
+luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/worker.py:84:        self.is_driver_worker = is_driver_worker  # TODO: we don't need driver
+luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/worker.py:103:        # TODO(sgm): set correct model runner class
+luffy/verl/verl/third_party/vllm/vllm_v_0_5_4/worker.py:301:    # TODO(sgm): check whether need this
+luffy/verl/verl/third_party/vllm/vllm_v_0_6_3/hf_weight_loader.py:29:    with set_default_torch_dtype(next(vllm_model.parameters()).dtype):  # TODO
+luffy/verl/verl/third_party/vllm/vllm_v_0_6_3/llm.py:147:        self.llm_engine = LLMEngine.from_engine_args(model, tokenizer, engine_args)  # TODO: check usagecontext
+luffy/verl/verl/third_party/vllm/vllm_v_0_6_3/llm.py:170:    # # TODO(sgm): we can optimize it by making the dataloader yield List[int] without padding.
+luffy/verl/verl/third_party/vllm/vllm_v_0_6_3/llm.py:186:                # TODO(shengguangming): can be optimzied by rewrite the Sampler._get_logprobs() logits
+luffy/verl/verl/third_party/vllm/vllm_v_0_6_3/llm_engine_sp.py:174:        # TODO(woosuk): Print more configs in debug mode.
+luffy/verl/verl/third_party/vllm/vllm_v_0_6_3/llm_engine_sp.py:336:    # TODO(sgm): add for verl but we may not tokenizer in Rollout
+luffy/verl/verl/third_party/vllm/vllm_v_0_6_3/llm_engine_sp.py:345:        # TODO: check whether we should rebuild the CUDAGraph every iter when offload/load KVCache
+luffy/verl/verl/third_party/vllm/vllm_v_0_6_3/megatron_weight_loaders.py:68:            # TODO: check megatron
+luffy/verl/verl/third_party/vllm/vllm_v_0_6_3/megatron_weight_loaders.py:255:    # TODO: need to implement a general way to deal with prefix
+luffy/verl/verl/third_party/vllm/vllm_v_0_6_3/megatron_weight_loaders.py:273:    # "ScaledActivation.weight_loader": ScaledActivation, # TODO(shengguangming): latest commit in vllm fix awq for this function and add load_weights
+luffy/verl/verl/third_party/vllm/vllm_v_0_6_3/model_loader.py:170:            # TODO(sgm): This is a hack, we need to register the load_weight() func for each model in vllm
+luffy/verl/verl/third_party/vllm/vllm_v_0_6_3/model_loader.py:273:            # TODO(sgm): This is a hack, we need to register the load_weight() func for each model in vllm
+luffy/verl/verl/third_party/vllm/vllm_v_0_6_3/parallel_state.py:97:# TODO(sgm): deviate from the v0.5.4, not pp now
+luffy/verl/verl/third_party/vllm/vllm_v_0_6_3/parallel_state.py:144:            use_custom_allreduce=False,  # TODO: check why True is not work in Ray trainer
+luffy/verl/verl/third_party/vllm/vllm_v_0_6_3/parallel_state.py:172:            use_custom_allreduce=False,  # TODO: check why True is not work in Ray trainer
+luffy/verl/verl/third_party/vllm/vllm_v_0_6_3/parallel_state.py:185:    # TODO: init using device mesh (not support hybrid engine now)
+luffy/verl/verl/third_party/vllm/vllm_v_0_6_3/parallel_state.py:257:        use_custom_allreduce=False,  # TODO: check why True is not work in 

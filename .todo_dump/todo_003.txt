@@ -1,0 +1,24 @@
+aders.py:62:            # TODO: check megatron
+luffy/verl/verl/third_party/vllm/vllm_v_0_3_1/weight_loaders.py:84:    # TODO: need to implement a general way to deal with prefix
+luffy/verl/verl/third_party/vllm/vllm_v_0_3_1/worker.py:109:        # TODO: do not use cupy
+luffy/verl/verl/third_party/vllm/vllm_v_0_3_1/worker.py:209:        # TODO(woosuk): Profile swapping overhead and optimize if needed.
+luffy/verl/verl/third_party/vllm/vllm_v_0_3_1/worker.py:291:    # TODO (shengguangming): maybe we should also flag the megatron is initialized
+luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/arg_utils.py:44:    served_model_name: Optional[Union[str, List[str]]] = None  # TODO
+luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/arg_utils.py:109:        # TODO(shengguangming): delete the unused args
+luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/arg_utils.py:192:        # TODO(woosuk): Support fine-grained seeds (e.g., seed per request).
+luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/arg_utils.py:257:        # TODO: spec config
+luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/config.py:136:        # TODO: for multimodal model
+luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/hf_weight_loader.py:81:    with set_default_torch_dtype(next(vllm_model.parameters()).dtype):  # TODO
+luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/llm.py:268:        # TODO(shengguangming): maybe we can hack the autoregressive logics without only apply post process for better performance
+luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/llm.py:272:    # TODO(sgm): we can optimize it by making the dataloader yield List[int] without padding.
+luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/llm.py:288:                # TODO(shengguangming): can be optimzied by rewrite the Sampler._get_logprobs() logits
+luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/llm_engine_sp.py:128:        # TODO(woosuk): Print more configs in debug mode.
+luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/llm_engine_sp.py:130:        self.model_config = model_config  # TODO: currently is hfconfig
+luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/llm_engine_sp.py:143:        # TODO(shengguangming): maybe we can choose init here or from arguments
+luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/llm_engine_sp.py:145:            # TODO: check tokenizer class
+luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/llm_engine_sp.py:153:        # TODO: don't know what's the usage
+luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/llm_engine_sp.py:228:    # TODO(sgm): add for verl but we may not tokenizer in Rollout
+luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/llm_engine_sp.py:237:        # TODO: check whether we should rebuild the CUDAGraph every iter when offload/load KVCache
+luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/megatron_weight_loaders.py:67:            # TODO: check megatron
+luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/megatron_weight_loaders.py:254:    # TODO: need to implement a general way to deal with prefix
+luffy/verl/verl/third_party/vllm/vllm_v_0_4_2/

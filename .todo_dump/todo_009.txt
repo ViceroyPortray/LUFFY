@@ -1,0 +1,26 @@
+workers.py:88:        # TODO(sgm): support FSDP hybrid shard for larger model
+luffy/verl/verl/workers/fsdp_workers.py:117:            # TODO: it seems that manual offload is slowly than FSDP offload
+luffy/verl/verl/workers/fsdp_workers.py:157:        # TODO(zhangchi.usc1992): 1. support create from random initialized model. 2. Support init with FSDP directly
+luffy/verl/verl/workers/fsdp_workers.py:197:            # some parameters may not in torch_dtype. TODO(zhangchi.usc1992) remove this after we switch to fsdp2
+luffy/verl/verl/workers/fsdp_workers.py:225:            # TODO(zhangchi.usc1992, shengguangming) fix me. Current, auto_wrap_policy causes HFRollout to hang in Gemma
+luffy/verl/verl/workers/fsdp_workers.py:233:        # TODO: add transformer policy
+luffy/verl/verl/workers/fsdp_workers.py:252:        # TODO: add more optimizer args into config
+luffy/verl/verl/workers/fsdp_workers.py:278:        # TODO(sgm): support FSDP hybrid shard for larger model
+luffy/verl/verl/workers/fsdp_workers.py:289:            # TODO: a sharding manager that do nothing?
+luffy/verl/verl/workers/fsdp_workers.py:416:            # TODO: here, we should return all metrics
+luffy/verl/verl/workers/fsdp_workers.py:811:# TODO(sgm): we may need to extract it to dp_reward_model.py
+luffy/verl/verl/workers/megatron_workers.py:106:        # TODO(sgm): Currently, we only support reference model param offload
+luffy/verl/verl/workers/megatron_workers.py:204:        # TODO: add more optimizer args into config
+luffy/verl/verl/workers/megatron_workers.py:338:        # TODO: here, we should return all metrics
+luffy/verl/verl/workers/megatron_workers.py:444:        # TODO(sgm): support critic model offload
+luffy/verl/verl/workers/megatron_workers.py:478:            # TODO: support vpp here
+luffy/verl/verl/workers/megatron_workers.py:507:        # TODO: add more optimizer args into config
+luffy/verl/verl/workers/megatron_workers.py:667:        # TODO: add more optimizer args into config
+luffy/verl/verl/workers/megatron_workers.py:720:    # TODO: reward model use itself tokenizer instead of sft tokenizer
+luffy/verl/verl/workers/actor/megatron_actor.py:158:        # TODO (zhangchi.usc1992): actually, this function should only return log_prob and this logic should be handled by user outside
+luffy/verl/verl/workers/actor/megatron_actor.py:225:        # TODO: actually, we just need to control the sampling order.
+luffy/verl/verl/workers/actor/megatron_actor.py:301:        # TODO: we may use the new schedule instead
+luffy/verl/verl/workers/critic/megatron_critic.py:176:        # TODO: we may use the new schedule instead
+luffy/verl/verl/workers/reward_model/megatron/reward_model.py:145:                    dtype=torch.bfloat16,  # TODO(sgm): check why is bfloat16
+luffy/verl/verl/workers/reward_model/megatron/reward_model.py:192:        # TODO: actually, we just need to control the sampling order.
+luffy/verl/verl/workers/reward_model/megatron/reward_model.py:233:        # TODO: we may use the n
