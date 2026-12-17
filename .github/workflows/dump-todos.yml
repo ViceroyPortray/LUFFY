@@ -1,0 +1,39 @@
+name: dump-todos
+on:
+  workflow_dispatch:
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Extract TODOs and README
+        run: |
+          python3 - <<'PYEOF'
+          import os, subprocess
+          print("===TODO-BEGIN===")
+          for root, dirs, files in os.walk("."):
+              dirs[:] = sorted(d for d in dirs if d not in (".git", "__pycache__", ".pytest_cache"))
+              for fn in sorted(files):
+                  if fn.endswith(".py"):
+                      p = os.path.join(root, fn)
+                      rel = p[2:] if p.startswith("./") else p
+                      try:
+                          with open(p, encoding="utf-8", errors="replace") as f:
+                              for i, line in enumerate(f, 1):
+                                  if "TODO" in line:
+                                      print(f"{rel}:{i}:{line.rstrip()}")
+                      except Exception as e:
+                          print(f"ERR {rel}: {e}")
+          print("===TODO-END===")
+          print("===README-BEGIN===")
+          with open("README.md", encoding="utf-8") as f:
+              print(f.read())
+          print("===README-END===")
+          print("===DIFF-BEGIN===")
+          r = subprocess.run(["git", "diff", "266cbc22215201a93c02e37200fe32be98a9e931", "HEAD"], capture_output=True, text=True)
+          print(r.stdout)
+          print(r.stderr)
+          print("===DIFF-END===")
+          PYEOF
